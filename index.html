@@ -1,0 +1,1163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17131f">
+  <meta name="description" content="A quiet little corner made with love, just for you.">
+  <title>A Little Place for You ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #17131f;
+      --cream: #fbf1eb;
+      --muted: #c9bac8;
+      --rose: #e9b6c5;
+      --lav: #b9addb;
+      --line: #ffffff20;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% -10%, #554158 0%, #2b2435 36%, #17131f 75%);
+    }
+
+    button { font: inherit; }
+
+    button:focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 4px;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .48;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 70%),
+        radial-gradient(1px 1px at 77% 23%, #fff 50%, transparent 70%),
+        radial-gradient(2px 2px at 42% 72%, #fff 50%, transparent 70%),
+        radial-gradient(1px 1px at 91% 81%, #fff 50%, transparent 70%),
+        radial-gradient(1px 1px at 24% 89%, #fff 50%, transparent 70%);
+      background-size: 260px 240px;
+    }
+
+    .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .13;
+      background: #e9aabd;
+      left: -180px;
+      top: 35%;
+    }
+
+    .glow.two {
+      left: auto;
+      right: -210px;
+      top: 8%;
+      background: #a99bda;
+    }
+
+    main {
+      width: min(980px, 91vw);
+      margin: auto;
+      padding: 30px 0 65px;
+      position: relative;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      color: #c8b9c9;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-mark {
+      color: var(--rose);
+      font-size: 17px;
+    }
+
+    .nav-note {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: #ffffff08;
+      letter-spacing: 1.3px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 77px 8px 25px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #e8bdcb;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: #dbaabb88;
+    }
+
+    h1 {
+      font: 500 clamp(48px, 8vw, 88px)/.99 var(--serif);
+      letter-spacing: -2px;
+      margin: 22px 0 19px;
+    }
+
+    h1 em {
+      font-weight: 500;
+      color: var(--rose);
+    }
+
+    .lead {
+      max-width: 590px;
+      margin: auto;
+      color: #d6cbd7;
+      font-size: 15px;
+      line-height: 1.95;
+    }
+
+    /* Cozy room */
+
+    .scene-wrap {
+      max-width: 730px;
+      margin: 35px auto 43px;
+      position: relative;
+    }
+
+    .scene {
+      height: 325px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #ffffff26;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #292b45 0%, #5b465d 57%, #332b3d 100%);
+      box-shadow: 0 30px 90px #0006, inset 0 1px #ffffff12;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 55%, #e6b3c322, transparent 56%);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 24%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 72% 16%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 84% 38%, #fff 50%, transparent 60%);
+      opacity: .7;
+    }
+
+    .window {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 205px;
+      height: 190px;
+      border: 6px solid #98879f;
+      border-bottom-width: 9px;
+      border-radius: 110px 110px 12px 12px;
+      background: linear-gradient(#171f39 0%, #4c4c6a 60%, #d39bab 100%);
+      box-shadow: 0 0 55px #d8a9c333;
+    }
+
+    .window::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: #a394a8;
+    }
+
+    .window::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 59%;
+      width: 100%;
+      height: 4px;
+      background: #a394a8;
+    }
+
+    .moon {
+      position: absolute;
+      z-index: 2;
+      right: 31px;
+      top: 28px;
+      width: 47px;
+      height: 47px;
+      border-radius: 50%;
+      background: #fff0d5;
+      box-shadow: 0 0 32px #fff0d588;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: -5px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #303047;
+    }
+
+    .cloud {
+      position: absolute;
+      left: 24px;
+      top: 112px;
+      width: 94px;
+      height: 20px;
+      border-radius: 50%;
+      background: #c4a8c055;
+      filter: blur(7px);
+    }
+
+    .horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 100px;
+      background: linear-gradient(#594454, #302837);
+    }
+
+    .lamp {
+      position: absolute;
+      left: 74px;
+      bottom: 94px;
+      width: 5px;
+      height: 112px;
+      background: #b39a9e;
+    }
+
+    .lamp::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: -25px;
+      width: 55px;
+      height: 43px;
+      border-radius: 55% 55% 8px 8px;
+      background: #f1d1ad;
+      box-shadow: 0 0 55px 19px #f1d1ad44;
+    }
+
+    .plant {
+      position: absolute;
+      right: 78px;
+      bottom: 83px;
+      width: 44px;
+      height: 45px;
+      border-bottom: 29px solid #8d7482;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+    }
+
+    .plant::before,
+    .plant::after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 42px;
+      background: #819989;
+      border-radius: 90% 0 90% 0;
+      top: -27px;
+      left: -2px;
+      transform: rotate(-34deg);
+    }
+
+    .plant::after {
+      left: 13px;
+      top: -17px;
+      transform: rotate(35deg);
+      background: #91a998;
+    }
+
+    .couch {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 83px;
+      border-radius: 48px 48px 18px 18px;
+      background: linear-gradient(180deg, #bd91a0, #8e6c7d);
+      box-shadow: inset 0 9px #d5aaba, 0 15px 25px #211a2b77;
+    }
+
+    .couch::before,
+    .couch::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      width: 15px;
+      height: 25px;
+      background: #292331;
+    }
+
+    .couch::before { left: 36px; }
+    .couch::after { right: 36px; }
+
+    .pillow {
+      position: absolute;
+      z-index: 3;
+      bottom: 53px;
+      left: calc(50% - 117px);
+      width: 76px;
+      height: 43px;
+      border-radius: 18px 18px 12px 12px;
+      background: #d4a6b4;
+      transform: rotate(-9deg);
+      box-shadow: inset 0 4px #e7bdc9;
+    }
+
+    .throw {
+      position: absolute;
+      z-index: 4;
+      bottom: 25px;
+      left: calc(50% - 35px);
+      width: 170px;
+      height: 57px;
+      border-radius: 35px 35px 12px 12px;
+      background: linear-gradient(115deg, #c995a8, #8c779e);
+      transform: rotate(3deg);
+    }
+
+    .scene-caption {
+      position: absolute;
+      z-index: 5;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #f1dfe7;
+    }
+
+    .scene-label {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      color: #ffffff9c;
+      font-size: 9px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    /* Choices */
+
+    .prompt {
+      text-align: center;
+      margin: 0 0 8px;
+      font: 500 clamp(25px, 4vw, 32px) var(--serif);
+    }
+
+    .hint {
+      text-align: center;
+      margin: 0 0 23px;
+      color: #c8bacb;
+      font-size: 13px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .choice {
+      min-height: 130px;
+      padding: 20px 17px;
+      text-align: left;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: linear-gradient(145deg, #ffffff0d, #ffffff04);
+      cursor: pointer;
+      transition: .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -70% -20%;
+      height: 100%;
+      background: radial-gradient(ellipse, #e9b6c51c, transparent 70%);
+      opacity: 0;
+      transition: .25s;
+    }
+
+    .choice:hover,
+    .choice.active {
+      transform: translateY(-4px);
+      border-color: #e9b6c5aa;
+      background: #e9b6c512;
+      box-shadow: 0 14px 35px #0003;
+    }
+
+    .choice:hover::after,
+    .choice.active::after { opacity: 1; }
+
+    .choice .emoji {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .choice strong,
+    .choice small {
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .choice strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .choice small {
+      font-size: 11px;
+      color: #cdbfce;
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    /* Messages */
+
+    .message {
+      display: none;
+      margin: 18px 0 0;
+      padding: 26px 29px;
+      border: 1px solid #e8b8c545;
+      border-radius: 22px;
+      background: linear-gradient(130deg, #e7b5c21b, #b9a9df13);
+      box-shadow: 0 15px 40px #0002;
+    }
+
+    .message.show {
+      display: block;
+      animation: rise .45s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .tag {
+      color: #efbdcb;
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .message p {
+      margin: 12px 0 0;
+      font: 500 clamp(19px, 3vw, 26px)/1.65 var(--serif);
+    }
+
+    /* Buttons */
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0 8px;
+    }
+
+    .action {
+      min-height: 44px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: #ffffff0a;
+      color: #f8edf2;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+
+    .action:hover {
+      transform: translateY(-2px);
+      background: #ffffff16;
+      border-color: #ffffff45;
+    }
+
+    .action.primary {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #302330;
+      font-weight: 700;
+    }
+
+    .action.primary:hover { background: #f1c6d1; }
+
+    .action:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+      transform: none;
+    }
+
+    .status {
+      min-height: 17px;
+      text-align: center;
+      color: #cbbdcd;
+      font-size: 11px;
+      margin: 10px 0 0;
+    }
+
+    /* Breathing guide */
+
+    .breath-panel {
+      display: none;
+      text-align: center;
+      margin: 28px auto 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #ffffff07;
+      max-width: 480px;
+    }
+
+    .breath-panel.show {
+      display: block;
+      animation: rise .4s ease;
+    }
+
+    .breath-circle {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 17px;
+      border: 1px solid #edc0cd99;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #e9b6c438, #b9a9df12);
+      color: #f8e1e8;
+      box-shadow: 0 0 40px #e9b6c51c;
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(.78); }
+      50% { transform: scale(1.12); }
+    }
+
+    .breath-title {
+      font: 500 22px var(--serif);
+      margin: 0 0 6px;
+    }
+
+    .breath-copy {
+      font-size: 12px;
+      color: #cdbfce;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Love letter */
+
+    .letter {
+      max-width: 720px;
+      margin: 58px auto 0;
+      padding: 37px 35px;
+      text-align: center;
+      border: 1px solid #ffffff13;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff08, #ffffff03);
+      box-shadow: 0 20px 60px #0002;
+    }
+
+    .letter-kicker {
+      color: #e7b8c6;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 9px;
+    }
+
+    .letter h2 {
+      font: 500 clamp(29px, 4vw, 38px) var(--serif);
+      margin: 13px 0 20px;
+    }
+
+    .letter p {
+      font-size: 14px;
+      line-height: 2.05;
+      color: #d6cad7;
+      margin: 14px 0;
+    }
+
+    .signature {
+      font: italic 25px var(--serif);
+      color: var(--rose);
+      margin-top: 24px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 43px;
+      color: #a99caf;
+      font-size: 9px;
+      letter-spacing: 2px;
+      line-height: 2;
+    }
+
+    .footer .heart { color: var(--rose); }
+
+    /* Hug popup */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: #0c0a12ef;
+      backdrop-filter: blur(9px);
+    }
+
+    .overlay.show {
+      display: flex;
+      animation: fade .2s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hugbox {
+      width: min(450px, 100%);
+      padding: 39px 30px;
+      text-align: center;
+      border: 1px solid #e8b6c466;
+      border-radius: 29px;
+      background: linear-gradient(145deg, #403449, #211d2b);
+      box-shadow: 0 30px 100px #0009;
+    }
+
+    .hugbox .big { font-size: 57px; }
+
+    .hugbox h2 {
+      font: 500 35px var(--serif);
+      margin: 13px 0;
+    }
+
+    .hugbox p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #d8cbd8;
+    }
+
+    .hugbox .action { margin-top: 10px; }
+
+    /* Responsive */
+
+    @media (max-width: 650px) {
+      main { padding-top: 22px; }
+      .hero { padding-top: 57px; }
+
+      .nav {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+      }
+
+      .nav-note { padding: 8px 10px; }
+      .lead { font-size: 14px; }
+
+      .scene {
+        height: 280px;
+        border-radius: 24px;
+      }
+
+      .window {
+        transform: translateX(-50%) scale(.9);
+        transform-origin: top center;
+      }
+
+      .lamp { left: 35px; }
+      .plant { right: 35px; }
+      .couch { width: 275px; }
+      .pillow { left: calc(50% - 105px); width: 65px; }
+      .throw { left: calc(50% - 20px); width: 145px; }
+
+      .choices {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .choice {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 43px 1fr;
+        align-items: center;
+        padding: 15px 17px;
+      }
+
+      .choice .emoji {
+        grid-row: span 2;
+        margin: 0;
+      }
+
+      .choice small { margin-top: 3px; }
+
+      .letter {
+        padding: 29px 20px;
+        margin-top: 43px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand { font-size: 9px; }
+      .nav-note { font-size: 8px; }
+      .scene { height: 255px; }
+      .lamp { left: 23px; }
+      .plant { right: 23px; }
+      .couch { width: 245px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="glow two"></div>
+  </div>
+
+  <main>
+    <nav class="nav" aria-label="Page header">
+      <div class="brand">
+        <span class="brand-mark">♡</span>
+        <span>Made with all my love</span>
+      </div>
+      <div class="nav-note">A little place for you</div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">For my little angel</div>
+      <h1>If I could be there<br><em>right now</em></h1>
+      <p class="lead">
+        I know today feels heavier than it should. So I made you
+        a tiny place where you don't have to explain anything,
+        pretend you're okay, or carry it all by yourself.
+      </p>
+    </header>
+
+    <section class="scene-wrap" aria-label="A cozy room at night">
+      <div class="scene">
+        <div class="stars"></div>
+        <div class="scene-label">Your quiet little corner</div>
+        <div class="window">
+          <div class="moon"></div>
+          <div class="cloud"></div>
+        </div>
+        <div class="lamp"></div>
+        <div class="plant"></div>
+        <div class="horizon"></div>
+        <div class="couch"></div>
+        <div class="pillow"></div>
+        <div class="throw"></div>
+        <div class="scene-caption">Imagine me sitting right beside you</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="prompt">
+      <h2 class="prompt" id="prompt">What do you need from me, angel?</h2>
+      <p class="hint">There is no wrong answer. Pick whatever feels right.</p>
+
+      <div class="choices">
+        <button class="choice" type="button" data-kind="hug" aria-pressed="false">
+          <span class="emoji">🫂</span>
+          <span>
+            <strong>Hold me</strong>
+            <small>I just need to feel safe for a minute</small>
+          </span>
+        </button>
+
+        <button class="choice" type="button" data-kind="listen" aria-pressed="false">
+          <span class="emoji">🌙</span>
+          <span>
+            <strong>Just listen</strong>
+            <small>I don't need you to fix anything</small>
+          </span>
+        </button>
+
+        <button class="choice" type="button" data-kind="stay" aria-pressed="false">
+          <span class="emoji">🕯️</span>
+          <span>
+            <strong>Stay close</strong>
+            <small>Please remind me I'm not alone</small>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="message" id="message" aria-live="polite" aria-atomic="true">
+      <div class="tag" id="tag">A little reminder</div>
+      <p id="words"></p>
+    </section>
+
+    <div class="actions">
+      <button class="action primary" id="hugButton" type="button">Send me a hug ♡</button>
+      <button class="action" id="softButton" type="button">A softer thought</button>
+      <button class="action" id="breathButton" type="button" aria-expanded="false">Breathe with me</button>
+      <button class="action" id="musicButton" type="button" aria-pressed="false">Play a little calm ♫</button>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="breath-panel" id="breathPanel" aria-live="polite">
+      <div class="breath-circle" id="breathCircle">Breathe in</div>
+      <h3 class="breath-title">One breath at a time</h3>
+      <p class="breath-copy">
+        Breathe in gently as the circle grows, then breathe out
+        slowly as it gets smaller. There's no rush.
+      </p>
+    </section>
+
+    <section class="letter">
+      <div class="letter-kicker">A little note from me to you</div>
+      <h2>And one thing I need you to know</h2>
+
+      <p>
+        You never have to be the happy version of yourself for me
+        to love you. You don't have to make your sadness smaller
+        so it doesn't bother anyone. You can be quiet, you can cry,
+        you can have a day where everything feels too much.
+        I still want all of you, even on the difficult days.
+      </p>
+
+      <p>
+        I wish I could take your hand, pull you close, kiss your
+        forehead and let the world be quiet for a while. Since I
+        can't do that through a screen, let these words be my arms
+        around you until I can.
+      </p>
+
+      <p>
+        Please drink a little water when you wake up, take a slow
+        breath, and be gentle with yourself. One hard night doesn't
+        get to decide what tomorrow will feel like.
+      </p>
+
+      <div class="signature">I'm here, my little angel ♡</div>
+    </section>
+
+    <footer class="footer">
+      YOU ARE LOVED <span class="heart">♥</span>
+      YOU ARE NOT A BURDEN <span class="heart">♥</span>
+      YOU DON'T HAVE TO BE OKAY
+    </footer>
+  </main>
+
+  <div class="overlay" id="hugOverlay" role="dialog" aria-modal="true"
+       aria-labelledby="hugTitle" aria-describedby="hugDescription">
+    <div class="hugbox">
+      <div class="big">🫂</div>
+      <h2 id="hugTitle">Come here, my love</h2>
+      <p id="hugDescription">
+        Imagine my arms around you, one hand holding yours
+        and the other gently rubbing your back. No questions
+        right now. No pressure to talk. Just a long, warm hug
+        until your breathing slows down.
+      </p>
+      <p><em>You can rest here for a little while.</em></p>
+      <button class="action primary" id="closeHug" type="button">Stay with me ♡</button>
+    </div>
+  </div>
+
+  <!-- Put calm.mp3 in the same folder as index.html -->
+  <audio id="calm" loop preload="none">
+    <source src="Drake - Yebba’s Heartbreak (Audio).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    "use strict";
+
+    const messages = {
+      hug: [
+        "If I were there, I'd pull you into the safest hug and let you stay as long as you need. You don't have to say a single word. I'd just hold you and remind you that you're loved, so so much.",
+        "I wish I could tuck your head against my chest, kiss your forehead and make everything feel a little less loud. You're not too much for me, angel. Never."
+      ],
+      listen: [
+        "You can tell me every messy thought, even if it comes out slowly or doesn't make sense yet. I won't judge you, rush you, or try to turn your feelings into a lesson. I just want to understand you.",
+        "You don't need to find the perfect words with me. Start anywhere. Repeat yourself. Cry halfway through. I'll listen. Your feelings matter to me because you matter to me."
+      ],
+      stay: [
+        "I'm not going anywhere just because today is difficult. You don't need to earn my patience by being cheerful. I choose you on the bright days and the heavy ones too.",
+        "Even when we're miles apart, I want you to feel that you have someone in your corner. Take this moment one breath at a time. You don't have to figure out everything tonight."
+      ]
+    };
+
+    const labels = {
+      hug: "A hug, as long as you need",
+      listen: "I am listening, always",
+      stay: "A reminder to keep close"
+    };
+
+    const counts = { hug: 0, listen: 0, stay: 0 };
+
+    const messageBox = document.getElementById("message");
+    const tag = document.getElementById("tag");
+    const words = document.getElementById("words");
+    const statusText = document.getElementById("status");
+
+    function showMessage(label, text) {
+      tag.textContent = label;
+      words.textContent = text;
+
+      messageBox.classList.remove("show");
+      void messageBox.offsetWidth;
+      messageBox.classList.add("show");
+    }
+
+    // Choice buttons
+    document.querySelectorAll(".choice").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".choice").forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        const kind = button.dataset.kind;
+        const list = messages[kind];
+
+        showMessage(labels[kind], list[counts[kind] % list.length]);
+        counts[kind]++;
+        statusText.textContent = "";
+      });
+    });
+
+    // Hug popup
+    const overlay = document.getElementById("hugOverlay");
+    const hugButton = document.getElementById("hugButton");
+    const closeHug = document.getElementById("closeHug");
+
+    let previousFocus = null;
+
+    function openHug() {
+      previousFocus = document.activeElement;
+      overlay.classList.add("show");
+      closeHug.focus();
+    }
+
+    function hideHug() {
+      overlay.classList.remove("show");
+
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+    }
+
+    hugButton.addEventListener("click", openHug);
+    closeHug.addEventListener("click", hideHug);
+
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) {
+        hideHug();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        overlay.classList.contains("show")
+      ) {
+        hideHug();
+      }
+    });
+
+    // Softer thoughts
+    const softThoughts = [
+      "You are allowed to have a hard day without feeling guilty about it.",
+      "You don't have to solve your whole life tonight. Just take the next tiny step.",
+      "I hope you speak to yourself with even half the kindness you give to everyone you love.",
+      "Rest is not giving up. Crying is not weakness. Asking for comfort is not asking for too much."
+    ];
+
+    let softIndex = 0;
+
+    document.getElementById("softButton").addEventListener("click", () => {
+      showMessage(
+        "A softer thought for you",
+        softThoughts[softIndex % softThoughts.length]
+      );
+
+      softIndex++;
+      statusText.textContent = "";
+    });
+
+    // Breathing guide
+    const breathButton = document.getElementById("breathButton");
+    const breathPanel = document.getElementById("breathPanel");
+    const breathCircle = document.getElementById("breathCircle");
+
+    let breathInterval = null;
+    let phase = 0;
+
+    const phases = [
+      "Breathe in",
+      "Hold gently",
+      "Breathe out",
+      "Rest"
+    ];
+
+    breathButton.addEventListener("click", () => {
+      const visible = breathPanel.classList.toggle("show");
+
+      breathButton.setAttribute("aria-expanded", String(visible));
+
+      breathButton.textContent = visible
+        ? "Hide breathing guide"
+        : "Breathe with me";
+
+      if (visible) {
+        breathPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+        phase = 0;
+        breathCircle.textContent = phases[phase];
+
+        clearInterval(breathInterval);
+
+        breathInterval = setInterval(() => {
+          phase = (phase + 1) % phases.length;
+          breathCircle.textContent = phases[phase];
+        }, 4000);
+
+      } else {
+        clearInterval(breathInterval);
+        breathInterval = null;
+      }
+    });
+
+    // Background music
+    const audio = document.getElementById("calm");
+    const musicButton = document.getElementById("musicButton");
+
+    audio.addEventListener("error", () => {
+      musicButton.textContent = "Music unavailable";
+      musicButton.disabled = true;
+
+      statusText.textContent =
+        "Add a file named calm.mp3 beside index.html to enable the music button.";
+    });
+
+    musicButton.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+
+          musicButton.textContent = "Pause the calm ♡";
+          musicButton.setAttribute("aria-pressed", "true");
+
+          statusText.textContent = "A little calm, just for you.";
+
+        } catch (error) {
+          statusText.textContent =
+            "Couldn't start the music. Make sure calm.mp3 is in the same folder as this page.";
+        }
+
+      } else {
+        audio.pause();
+
+        musicButton.textContent = "Play a little calm ♫";
+        musicButton.setAttribute("aria-pressed", "false");
+
+        statusText.textContent = "Music paused.";
+      }
+    });
+
+    audio.addEventListener("pause", () => {
+      if (!audio.ended) {
+        musicButton.textContent = "Play a little calm ♫";
+        musicButton.setAttribute("aria-pressed", "false");
+      }
+    });
+  </script>
+</body>
+</html>
